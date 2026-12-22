@@ -25,6 +25,7 @@
 namespace godbrain::memory {
 namespace {
 
+#if defined(_WIN32)
 std::string json_escape(const std::string& s) {
     std::string o;
     o.reserve(s.size() + 8);
@@ -57,6 +58,7 @@ std::string json_escape(const std::string& s) {
     }
     return o;
 }
+#endif
 
 bool valid_bounded_identity(const std::string& value, int maximum) {
     if (value.empty() || static_cast<int>(value.size()) > maximum) return false;
@@ -236,6 +238,7 @@ std::string fixture_token(std::string token) {
     return token;
 }
 
+#if defined(_WIN32)
 std::string media_type(const std::string& content_type) {
     auto semi = content_type.find(';');
     std::string t = semi == std::string::npos ? content_type : content_type.substr(0, semi);
@@ -244,6 +247,7 @@ std::string media_type(const std::string& content_type) {
     for (char& c : t) c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
     return t;
 }
+#endif
 
 }  // namespace
 
@@ -421,6 +425,8 @@ bool normalize_embedding_input(
     const std::string& input, std::string* normalized, std::string* input_hash, std::string* err) {
 #if !defined(_WIN32)
     (void)input;
+    (void)normalized;
+    (void)input_hash;
     if (err) *err = "embedding normalize requires Windows";
     return false;
 #else
