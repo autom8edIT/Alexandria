@@ -1,0 +1,9 @@
+build/
+client/linux/build/
+.vs/
+*.user
+*.pdb
+*.ilk
+*.log
+.env
+client.json
