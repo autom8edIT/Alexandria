@@ -30,9 +30,10 @@ add_library(cpp_memory_store_core
     src/rag_snapshot.cpp
 )
 target_include_directories(cpp_memory_store_core
-    PUBLIC include include/alexandria third_party
+    PUBLIC include include/alexandria
     PRIVATE src
 )
+target_include_directories(cpp_memory_store_core SYSTEM PUBLIC third_party)
 target_compile_definitions(cpp_memory_store_core
     PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS
 )
