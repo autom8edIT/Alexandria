@@ -28,8 +28,7 @@
 namespace godbrain::memory {
 namespace {
 
-
-
+#if defined(GODBRAIN_HAVE_MONGOC)
 std::string utc_now() {
     std::time_t t = std::time(nullptr);
     std::tm tm{};
@@ -49,7 +48,6 @@ int64_t utc_millis() {
         .count();
 }
 
-#if defined(GODBRAIN_HAVE_MONGOC)
 #if defined(_WIN32)
 std::string new_uuid() {
     UUID u;
