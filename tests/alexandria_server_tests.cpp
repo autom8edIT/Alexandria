@@ -47,7 +47,7 @@ void test_workspace_asset_and_traversal() {
     check(!alexandria::server::read_workspace_file(std::filesystem::path(ALEXANDRIA_WORKSPACE_DIR), "../CMakeLists.txt", &out),
           "read_workspace_file blocks parent traversal");
     check(alexandria::server::read_workspace_file(std::filesystem::path(ALEXANDRIA_WORKSPACE_DIR), "workspace.html", &out) &&
-              out.find("<!doctype html>") != std::string::npos || out.find("<!DOCTYPE html>") != std::string::npos,
+              (out.find("<!doctype html>") != std::string::npos || out.find("<!DOCTYPE html>") != std::string::npos),
           "read_workspace_file loads workspace.html");
 }
 
