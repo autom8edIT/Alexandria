@@ -49,6 +49,7 @@ int64_t utc_millis() {
         .count();
 }
 
+#if defined(GODBRAIN_HAVE_MONGOC)
 #if defined(_WIN32)
 std::string new_uuid() {
     UUID u;
@@ -76,6 +77,7 @@ Claim merge_claim(Claim existing, const Claim& incoming) {
     existing.evidence_spans = std::move(merged);
     return existing;
 }
+#endif
 
 }  // namespace
 
